@@ -1,0 +1,187 @@
+---
+import '@fontsource-variable/nunito';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Elite Ventilasjon AS leverer montasje, isolering og innregulering av ventilasjonsanlegg for boliger og næringsbygg i Oslo-området.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body id="top">
+    <a href="#main" class="sr-only">Hopp til innhold</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Header: kompakt ved scroll, skjules ved nedover-scroll ---------- */
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      let lastY = window.scrollY;
+      const onScroll = () => {
+        const y = window.scrollY;
+        header?.classList.toggle('is-scrolled', y > 12);
+        if (!document.documentElement.classList.contains('menu-open')) {
+          header?.classList.toggle('is-hidden', y > 420 && y > lastY + 4);
+          if (y < lastY - 4) header?.classList.remove('is-hidden');
+        }
+        lastY = y;
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ---------- Mobilmeny ---------- */
+      const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+      const mm = document.querySelector<HTMLElement>('[data-mobile-menu]');
+      burger?.addEventListener('click', () => {
+        const open = document.documentElement.classList.toggle('menu-open');
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
+        mm?.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+        header?.classList.remove('is-hidden');
+      });
+
+      /* ---------- Segmented controls: glidende indikator ---------- */
+      document.querySelectorAll<HTMLElement>('[data-seg]').forEach((seg) => {
+        const ind = seg.querySelector<HTMLElement>('.seg-ind');
+        if (!ind) return;
+        const items = [...seg.querySelectorAll<HTMLElement>('.seg-item')];
+        const move = (el: HTMLElement | null | undefined) => {
+          if (!el) {
+            ind.style.opacity = '0';
+            return;
+          }
+          ind.style.opacity = '1';
+          ind.style.width = `${el.offsetWidth}px`;
+          ind.style.transform = `translateX(${el.offsetLeft}px)`;
+        };
+        const active = () => items.find((i) => i.classList.contains('is-active'));
+        // første plassering uten animasjon
+        ind.style.transition = 'none';
+        move(active());
+        requestAnimationFrame(() => requestAnimationFrame(() => (ind.style.transition = '')));
+        if (seg.dataset.segMode === 'hover') {
+          items.forEach((i) => i.addEventListener('mouseenter', () => move(i)));
+          seg.addEventListener('mouseleave', () => move(active()));
+        }
+        seg.addEventListener('seg:update', () => move(active()));
+        window.addEventListener('resize', () => move(active()));
+        document.fonts?.ready.then(() => move(active()));
+      });
+
+      /* ---------- Tabs (kundeuttalelser) ---------- */
+      document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((wrap) => {
+        const seg = wrap.querySelector<HTMLElement>('[data-seg]');
+        const tabs = [...wrap.querySelectorAll<HTMLElement>('[data-tab]')];
+        const panels = [...wrap.querySelectorAll<HTMLElement>('[data-panel]')];
+        tabs.forEach((tab) =>
+          tab.addEventListener('click', () => {
+            const n = tab.dataset.tab;
+            tabs.forEach((t) => {
+              const on = t === tab;
+              t.classList.toggle('is-active', on);
+              t.setAttribute('aria-selected', String(on));
+            });
+            panels.forEach((p) => (p.hidden = p.dataset.panel !== n));
+            seg?.dispatchEvent(new Event('seg:update'));
+          }),
+        );
+      });
+
+      /* ---------- Reveal ---------- */
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
+      );
+      document.querySelectorAll('[data-reveal], .split-line').forEach((el) => io.observe(el));
+
+      /* ---------- Tellere ---------- */
+      const fmt = (n: number, dec: number) =>
+        n.toLocaleString('nb-NO', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: false });
+      const cio = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target as HTMLElement;
+            cio.unobserve(el);
+            const to = parseFloat(el.dataset.count || '0');
+            const dec = parseInt(el.dataset.dec || '0', 10);
+            if (reduce) {
+              el.textContent = fmt(to, dec);
+              return;
+            }
+            const from = parseFloat(el.dataset.from || '0');
+            const dur = 1800;
+            const t0 = performance.now();
+            const tick = (t: number) => {
+              const p = Math.min(1, (t - t0) / dur);
+              const eased = 1 - Math.pow(1 - p, 4);
+              el.textContent = fmt(from + (to - from) * eased, dec);
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }),
+        { threshold: 0.6 },
+      );
+      document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
+
+      /* ---------- Parallax i bilder (bildet beveger seg innenfor rammen) ---------- */
+      const pars = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+      if (!reduce && pars.length) {
+        let ticking = false;
+        const update = () => {
+          const vh = window.innerHeight;
+          pars.forEach((box) => {
+            const r = box.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > vh) return;
+            const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+            const img = box.querySelector<HTMLElement>('img');
+            if (img) img.style.transform = `translate3d(0, ${(-6.9 + p * 6.4).toFixed(2)}%, 0)`;
+          });
+          ticking = false;
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              requestAnimationFrame(update);
+              ticking = true;
+            }
+          },
+          { passive: true },
+        );
+        update();
+      }
+    </script>
+  </body>
+</html>

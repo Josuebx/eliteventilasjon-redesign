@@ -1,0 +1,264 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-dark.png';
+import { nav, contact } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header" data-header>
+  <div class="container hdr">
+    <a href="/" class="brand" aria-label="Elite Ventilasjon AS – til forsiden">
+      <Image src={logo} alt="Elite Ventilasjon AS" width={300} height={132} loading="eager" class="brand-logo" />
+    </a>
+
+    <nav class="hdr-nav" aria-label="Hovedmeny">
+      <div class="seg" data-seg data-seg-mode="hover">
+        <span class="seg-ind" aria-hidden="true"></span>
+        {
+          nav.map((item) =>
+            item.href ? (
+              <a
+                href={item.href}
+                class:list={['seg-item', { 'is-active': path === item.href }]}
+                aria-current={path === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <span class="seg-item is-static">{item.label}</span>
+            ),
+          )
+        }
+      </div>
+    </nav>
+
+    <div class="hdr-actions">
+      <a href={contact.phoneHref} class="hdr-phone">
+        <span class="hdr-phone-ic" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        </span>
+        <span class="hdr-phone-txt">99 74 57 90</span>
+      </a>
+      <button class="burger" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+  <div class="container mm-inner">
+    <ul class="mm-list">
+      {
+        nav.map((item, i) => (
+          <li style={`--i:${i}`}>
+            {item.href ? (
+              <a href={item.href} class:list={[{ 'is-active': path === item.href }]}>
+                <span class="mm-no">0{i + 1}</span>
+                {item.label}
+              </a>
+            ) : (
+              <span class="is-static">
+                <span class="mm-no">0{i + 1}</span>
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mm-foot">
+      <a href={contact.phoneHref}>{contact.phone}</a>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0);
+    transition: background-color 0.4s, box-shadow 0.4s, transform 0.5s var(--ease), height 0.4s var(--ease);
+  }
+  :global(.site-header.is-scrolled) {
+    height: 72px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(1.6) blur(16px);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  :global(.site-header.is-hidden) {
+    transform: translateY(-100%);
+  }
+  .hdr {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+  .brand {
+    justify-self: start;
+    display: block;
+  }
+  .brand :global(.brand-logo) {
+    width: 128px;
+    height: auto;
+    transition: width 0.4s var(--ease);
+  }
+  :global(.is-scrolled) .brand :global(.brand-logo) {
+    width: 112px;
+  }
+  .hdr-nav .seg-item.is-static {
+    cursor: default;
+  }
+  .hdr-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hdr-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 18px 0 6px;
+    border-radius: var(--r-pill);
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.3s, transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .hdr-phone:hover {
+    background: var(--blue-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -10px rgba(0, 76, 128, 0.6);
+  }
+  .hdr-phone-ic {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .hdr-phone:hover .hdr-phone-ic svg {
+    animation: ring 0.6s var(--ease);
+  }
+  @keyframes ring {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-14deg); }
+    50% { transform: rotate(12deg); }
+    75% { transform: rotate(-6deg); }
+  }
+
+  .burger {
+    display: none;
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: var(--shadow-press);
+  }
+  .burger span {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform 0.45s var(--ease), top 0.45s var(--ease);
+  }
+  .burger span:first-child { top: 19px; }
+  .burger span:last-child { top: 25px; }
+  :global(.menu-open) .burger span:first-child { top: 22px; transform: rotate(45deg); }
+  :global(.menu-open) .burger span:last-child { top: 22px; transform: rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--white);
+    padding-top: calc(var(--header-h) + 24px);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.7s var(--ease-io);
+    visibility: hidden;
+  }
+  :global(.menu-open) .mobile-menu {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+  }
+  .mm-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding-bottom: 40px;
+  }
+  .mm-list li {
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    transition-delay: calc(0.15s + var(--i) * 0.06s);
+  }
+  :global(.menu-open) .mm-list li {
+    opacity: 1;
+    transform: none;
+  }
+  .mm-list a,
+  .mm-list .is-static {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 0;
+    font-size: clamp(30px, 8vw, 44px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .mm-list a.is-active {
+    color: var(--blue);
+  }
+  .mm-no {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .mm-foot {
+    display: grid;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (max-width: 1080px) {
+    .hdr {
+      grid-template-columns: 1fr auto;
+    }
+    .hdr-nav {
+      display: none;
+    }
+    .burger {
+      display: block;
+    }
+  }
+  @media (max-width: 520px) {
+    .hdr-phone-txt {
+      display: none;
+    }
+    .hdr-phone {
+      padding: 0 6px;
+    }
+  }
+</style>

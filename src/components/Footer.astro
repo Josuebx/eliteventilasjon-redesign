@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-light.png';
+import { nav, contact } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="f-top">
+      <div class="f-brand">
+        <Image src={logo} alt="Elite Ventilasjon AS" width={320} height={140} class="f-logo" />
+        <p>Din partner for komplett montasje fra A–Å. Montasje, isolering og innregulering av ventilasjonsanlegg i Oslo-området.</p>
+      </div>
+      <div class="f-col">
+        <h4>Meny</h4>
+        <ul>
+          {nav.map((n) => <li>{n.href ? <a href={n.href} class="f-link">{n.label}</a> : <span>{n.label}</span>}</li>)}
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href={contact.phoneHref} class="f-link">{contact.phone}</a></li>
+          <li><a href={`mailto:${contact.email}`} class="f-link">{contact.email}</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Besøk oss</h4>
+        <ul>
+          <li>{contact.street}</li>
+          <li>{contact.city}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© {new Date().getFullYear()} {contact.company}</span>
+      <a href="#top" class="f-top-btn" aria-label="Til toppen">
+        Til toppen
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.66);
+    padding: clamp(64px, 8vw, 110px) 0 32px;
+    font-size: 16px;
+  }
+  .f-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
+    gap: 48px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .f-brand :global(.f-logo) {
+    width: 150px;
+    margin-bottom: 24px;
+  }
+  .f-brand p {
+    max-width: 36ch;
+  }
+  h4 {
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  li + li {
+    margin-top: 8px;
+  }
+  .f-link {
+    position: relative;
+    color: #fff;
+    transition: color 0.3s;
+  }
+  .f-link:hover {
+    color: var(--blue-100);
+  }
+  .f-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 28px;
+    font-size: 14px;
+  }
+  .f-top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-weight: 700;
+  }
+  .f-top-btn svg {
+    transition: transform 0.4s var(--ease);
+  }
+  .f-top-btn:hover svg {
+    transform: translateY(-3px);
+  }
+  @media (max-width: 900px) {
+    .f-top {
+      grid-template-columns: 1fr 1fr;
+    }
+    .f-brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

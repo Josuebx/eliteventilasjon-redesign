@@ -1,0 +1,1173 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services, projects, partners, roles, contact } from '../data/site';
+
+import heroImg from '../assets/img/aggregatrom-2.jpg';
+import aboutImg from '../assets/img/kanaler-tak.jpg';
+import careersImg from '../assets/img/kran-aggregat.jpg';
+import gaselle from '../assets/brand/gaselle-2024.png';
+
+const featured = projects.filter((p) => p.image).slice(0, 6);
+---
+
+<Base title="Elite Ventilasjon AS – Din partner for komplett montasje fra A–Å">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="eyebrow" data-reveal>Ventilasjon · Oslo-området</span>
+        <h1 class="h-display hero-title">
+          <span class="split-line"><span style="--d:0ms">Din partner for</span></span>
+          <span class="split-line"><span style="--d:90ms">komplett montasje</span></span>
+          <span class="split-line"><span style="--d:180ms" class="text-blue">fra A–Å</span></span>
+        </h1>
+      </div>
+
+      <div class="hero-row">
+        <div class="hero-copy" data-reveal style="--d:250ms">
+          <p class="lead">
+            Montasje, isolering og innregulering av ventilasjonsanlegg for boliger og næringsbygg – levert av egne fagfolk, med
+            fokus på kvalitet, miljø og kundetilfredshet.
+          </p>
+          <div class="hero-ctas">
+            <a href="/vare-tjenester" class="btn btn-blue">
+              Se våre tjenester <span class="btn-ic"><Arrow /></span>
+            </a>
+            <a href="/referanser" class="btn btn-ghost">
+              Referanser <span class="btn-ic"><Arrow /></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="switches card" data-reveal style="--d:350ms" aria-label="Komplett leveranse">
+          <div class="sw-head">
+            <span>Komplett leveranse</span>
+            <span class="sw-status"><span class="dot-live"></span>A–Å</span>
+          </div>
+          {
+            services.map((s, i) => (
+              <div class="sw-row">
+                <span class="sw-label">
+                  <span class="sw-no">{s.no}</span>
+                  {s.title}
+                </span>
+                <span class="sw-toggle" style={`--sd:${700 + i * 260}ms`} aria-hidden="true">
+                  <span />
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="media hero-media" data-parallax data-reveal="mask">
+          <Image
+            src={heroImg}
+            alt="Aggregatrom med ventilasjonsaggregater og isolerte kanaler"
+            widths={[800, 1280, 1800, 2200]}
+            sizes="(max-width: 1400px) 100vw, 1320px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="caption">
+          <span>Aggregatrom – montasje, isolering og innregulering</span>
+          <span>Boliger og næring</span>
+        </figcaption>
+      </figure>
+
+      <!-- Nøkkeltall -->
+      <ul class="stats" aria-label="Nøkkeltall">
+        <li class="stat card" data-reveal>
+          <span class="stat-k">Stiftet</span>
+          <span class="stat-v" data-count="2019" data-from="2000" data-dec="0" aria-label="2019">2019</span>
+          <span class="stat-d">Bygget på erfaringen fra Hauger og Reierskog Ventilasjon AS</span>
+        </li>
+        <li class="stat card" data-reveal style="--d:80ms">
+          <span class="stat-k">Ansatte</span>
+          <span class="stat-v"><span data-count="76" data-dec="0">76</span></span>
+          <span class="stat-d">Stabil stab med dyktige baser og montører</span>
+        </li>
+        <li class="stat card stat-gauge" data-reveal style="--d:160ms">
+          <span class="stat-k">Vekst siste tre år</span>
+          <span class="stat-v"><span data-count="137.53" data-dec="2">137,53</span>&nbsp;%</span>
+          <svg class="gauge" viewBox="0 0 120 64" aria-hidden="true">
+            <path d="M8 60a52 52 0 0 1 104 0" class="g-track" />
+            <path d="M8 60a52 52 0 0 1 104 0" class="g-fill" pathLength="100" />
+          </svg>
+        </li>
+        <li class="stat card stat-badge" data-reveal style="--d:240ms">
+          <Image src={gaselle} alt="Dagens Næringsliv – Gaselle 2024" width={160} height={160} class="badge-img" />
+          <span>
+            <span class="stat-k">Utmerkelse</span>
+            <span class="stat-badge-t">Gasellebedrift 2024</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PARTNERE ================= -->
+  <section class="partners" aria-label="Oppdragsgivere">
+    <div class="container partners-head">
+      <p>Vi monterer for noen av landets største tekniske entreprenører</p>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {[...partners, ...partners].map((p) => <span class="marquee-item">{p}</span>)}
+      </div>
+    </div>
+    <ul class="sr-only">{partners.map((p) => <li>{p}</li>)}</ul>
+  </section>
+
+  <!-- ================= TJENESTER ================= -->
+  <section class="section svc" id="tjenester">
+    <div class="container">
+      <div class="sec-head">
+        <div data-reveal>
+          <span class="eyebrow">Våre tjenester</span>
+          <h2 class="h-2">Vi tilbyr montasje, isolering og innregulering</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:100ms">
+          Komplette løsninger skreddersydd for energieffektive og velfungerende bygg – som møter dagens krav til
+          funksjonalitet og energibesparelse.
+        </p>
+      </div>
+
+      <div class="svc-grid" data-svc>
+        <ul class="svc-list">
+          {
+            services.map((s, i) => (
+              <li data-reveal style={`--d:${i * 90}ms`}>
+                <a href={`/vare-tjenester#${s.id}`} class:list={['svc-row', { 'is-active': i === 0 }]} data-svc-row={i}>
+                  <span class="svc-no">{s.no}</span>
+                  <span class="svc-main">
+                    <span class="svc-title">{s.title}</span>
+                    <span class="svc-text">
+                      <span>{s.short}</span>
+                    </span>
+                  </span>
+                  <span class="svc-arrow">
+                    <Arrow size={20} />
+                  </span>
+                </a>
+                <div class="svc-mobile-img media">
+                  <Image src={s.image} alt={s.alt} widths={[480, 800]} sizes="100vw" />
+                </div>
+              </li>
+            ))
+          }
+          <li class="svc-more" data-reveal style="--d:300ms">
+            <a href="/vare-tjenester" class="link-line">
+              Alle tjenester <Arrow />
+            </a>
+          </li>
+        </ul>
+
+        <div class="svc-media" data-reveal="mask">
+          {
+            services.map((s, i) => (
+              <div class:list={['svc-img', { 'is-active': i === 0 }]} data-svc-img={i}>
+                <Image src={s.image} alt={s.alt} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROSESS ================= -->
+  <section class="section process">
+    <div class="container">
+      <div class="sec-head">
+        <div data-reveal>
+          <span class="eyebrow">Slik jobber vi</span>
+          <h2 class="h-2">Fra tilbudsfasen til overlevering og prøvedrift</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:100ms">
+          Én partner gjennom hele løpet. Det gir god kommunikasjon, punktlighet og et sluttprodukt som blir bra – hver gang.
+        </p>
+      </div>
+
+      <ol class="steps" data-reveal>
+        <svg class="flow" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="4" x2="1000" y2="4" class="flow-base" />
+          <line x1="0" y1="4" x2="1000" y2="4" class="flow-air" />
+        </svg>
+        {
+          [
+            ['Tilbud', 'Vi går gjennom prosjektet og gir et tydelig tilbud – på fastpris eller timer.'],
+            ['Montasje', 'Egne baser og montører monterer aggregater, kanalnett og ventiler.'],
+            ['Isolering', 'Kanalnettet isoleres etter prosjektets krav til funksjon og energi.'],
+            ['Innregulering', 'Luftmengdene justeres og reguleres slik at anlegget yter som prosjektert.'],
+            ['Overlevering', 'Vi følger anlegget helt frem til overlevering og prøvedrift.'],
+          ].map(([t, d], i) => (
+            <li class="step" style={`--d:${i * 110}ms`}>
+              <span class="step-dot">
+                <span>{String(i + 1).padStart(2, '0')}</span>
+              </span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= PROSJEKTER ================= -->
+  <section class="section work">
+    <div class="container">
+      <div class="work-head">
+        <div data-reveal>
+          <span class="eyebrow">Våre prosjekter</span>
+          <h2 class="h-2">Store og små prosjekter – ingen er for store eller for små</h2>
+        </div>
+        <div class="work-ctrl" data-reveal style="--d:100ms">
+          <button class="rail-btn" type="button" aria-label="Forrige prosjekt" data-rail-prev>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Neste prosjekt" data-rail-next>
+            <Arrow size={20} />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail" data-rail tabindex="0" aria-label="Utvalgte prosjekter">
+      {
+        featured.map((p, i) => (
+          <article class="proj" data-reveal style={`--d:${i * 80}ms`}>
+            <div class="media proj-media">
+              <Image src={p.image!} alt={p.title} widths={[480, 800, 1100]} sizes="(max-width: 700px) 82vw, 440px" />
+            </div>
+            <div class="proj-meta">
+              <span class="proj-cat">{p.category}</span>
+              <h3>{p.title}</h3>
+              <p>{[p.place, p.client && `for ${p.client}`].filter(Boolean).join(' · ')}</p>
+            </div>
+          </article>
+        ))
+      }
+      <a href="/referanser" class="proj proj-all">
+        <span class="proj-all-inner">
+          <span class="h-3">Se alle referanser</span>
+          <span class="proj-all-ic">
+            <Arrow size={22} />
+          </span>
+        </span>
+      </a>
+    </div>
+    <div class="container">
+      <div class="rail-progress" aria-hidden="true"><span data-rail-bar></span></div>
+    </div>
+  </section>
+
+  <!-- ================= OM OSS ================= -->
+  <section class="section about">
+    <div class="container about-grid">
+      <div class="about-media-wrap">
+        <div class="media about-media" data-parallax data-reveal="mask">
+          <Image src={aboutImg} alt="Blå ventilasjonskanaler under tak i et nybygg" widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow" data-reveal>Om oss</span>
+        <h2 class="h-2" data-reveal style="--d:80ms">Ekspertise i hvert steg, kvalitet i hvert resultat.</h2>
+        <p class="lead" data-reveal style="--d:160ms">
+          Elite Ventilasjon AS har et sterkt engasjement for bærekraftige løsninger og bruker moderne teknologi for å redusere
+          energiforbruk og miljøpåvirkning. Fra balansert ventilasjon til avtrekkssystemer og varmegjenvinning – skreddersydd
+          etter kundens behov.
+        </p>
+        <ul class="facts">
+          <li data-reveal style="--d:200ms">
+            <span class="fact-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span><strong>Blant de største montasjefirmaene i Oslo-området</strong> – med fleksibilitet og kapasitet for våre kunder.</span>
+          </li>
+          <li data-reveal style="--d:260ms">
+            <span class="fact-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span><strong>Registrert i StartBANK</strong> – dokumentert opplæring for sikker og effektiv bruk av maskiner og utstyr.</span>
+          </li>
+          <li data-reveal style="--d:320ms">
+            <span class="fact-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span><strong>Elite Kulde AS</strong> – vår allierte på montasje av alt som har med varme og kulde å gjøre.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEDIGE STILLINGER ================= -->
+  <section class="careers">
+    <div class="container">
+      <div class="careers-box">
+        <div class="careers-copy">
+          <span class="eyebrow" data-reveal>Ledige stillinger</span>
+          <h2 class="h-2" data-reveal style="--d:80ms">Vi søker dyktige fagfolk innen ventilasjon!</h2>
+          <p class="lead" data-reveal style="--d:140ms">Bli en del av Elite-teamet. Vi søker stadig etter nye og dyktige personer – også med fagbrev.</p>
+          <ul class="roles">
+            {roles.map((r, i) => <li class="chip" data-reveal style={`--d:${200 + i * 60}ms`}>{r}</li>)}
+          </ul>
+          <a href={`mailto:${contact.email}?subject=Søknad`} class="btn" data-reveal style="--d:300ms">
+            Send oss en søknad <span class="btn-ic"><Arrow /></span>
+          </a>
+        </div>
+        <div class="media careers-media" data-reveal="mask">
+          <Image src={careersImg} alt="Montører følger et ventilasjonsaggregat som heises inn med kran" widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 45vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+  <CtaBand />
+</Base>
+
+<script>
+  /* Tjenester: bytt bilde ved hover/fokus */
+  const wrap = document.querySelector('[data-svc]');
+  if (wrap) {
+    const rows = [...wrap.querySelectorAll<HTMLElement>('[data-svc-row]')];
+    const imgs = [...wrap.querySelectorAll<HTMLElement>('[data-svc-img]')];
+    const set = (n: string) => {
+      rows.forEach((r) => r.classList.toggle('is-active', r.dataset.svcRow === n));
+      imgs.forEach((im) => im.classList.toggle('is-active', im.dataset.svcImg === n));
+    };
+    rows.forEach((r) => {
+      r.addEventListener('mouseenter', () => set(r.dataset.svcRow!));
+      r.addEventListener('focus', () => set(r.dataset.svcRow!));
+    });
+  }
+
+  /* Prosjekt-skinne: knapper, drag og fremdrift */
+  const rail = document.querySelector<HTMLElement>('[data-rail]');
+  const bar = document.querySelector<HTMLElement>('[data-rail-bar]');
+  if (rail) {
+    const step = () => (rail.querySelector<HTMLElement>('.proj')?.offsetWidth || 400) + 24;
+    document.querySelector('[data-rail-next]')?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    document.querySelector('[data-rail-prev]')?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    const prog = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const p = max > 0 ? rail.scrollLeft / max : 0;
+      if (bar) bar.style.transform = `scaleX(${0.15 + p * 0.85})`;
+    };
+    rail.addEventListener('scroll', prog, { passive: true });
+    prog();
+
+    let down = false, sx = 0, sl = 0, moved = false;
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft;
+      rail.classList.add('is-drag');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 4) moved = true;
+      rail.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      down = false;
+      rail.classList.remove('is-drag');
+    });
+    rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    rail.addEventListener('dragstart', (e) => e.preventDefault());
+  }
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    padding-top: calc(var(--header-h) + clamp(40px, 6vw, 80px));
+    padding-bottom: clamp(60px, 8vw, 110px);
+  }
+  .hero-top {
+    display: grid;
+    gap: 28px;
+  }
+  .hero-title {
+    max-width: 14ch;
+  }
+  .hero-row {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    align-items: end;
+    gap: 40px;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .switches {
+    padding: 22px;
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  .sw-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 4px 14px;
+  }
+  .sw-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .sw-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-tactile);
+  }
+  .sw-row + .sw-row {
+    margin-top: 8px;
+  }
+  .sw-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sw-no {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .sw-toggle {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    box-shadow: var(--shadow-press);
+    animation: swBg 0.5s var(--ease) var(--sd) forwards;
+  }
+  .sw-toggle span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.25);
+    animation: swKnob 0.5s var(--ease) var(--sd) forwards;
+  }
+  @keyframes swBg {
+    to {
+      background: var(--blue);
+    }
+  }
+  @keyframes swKnob {
+    to {
+      transform: translateX(20px);
+    }
+  }
+
+  .hero-figure {
+    margin: clamp(48px, 6vw, 80px) 0 0;
+  }
+  .hero-media {
+    aspect-ratio: 21 / 9;
+    border-radius: 32px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 26px 26px 28px;
+    border-radius: var(--r-md);
+    background: var(--surface);
+    overflow: hidden;
+    transition: transform 0.5s var(--ease), background-color 0.4s;
+  }
+  .stat:hover {
+    transform: translateY(-4px);
+    background: var(--white);
+  }
+  .stat-k {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stat-v {
+    font-size: clamp(40px, 4vw, 58px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-d {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .gauge {
+    width: 120px;
+    margin-top: 10px;
+  }
+  .gauge path {
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+  .g-track {
+    stroke: var(--surface-2);
+  }
+  .g-fill {
+    stroke: var(--blue);
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 2s var(--ease) 0.3s;
+  }
+  :global(.in) .g-fill {
+    stroke-dashoffset: 18;
+  }
+  .stat-badge {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+  .stat-badge :global(.badge-img) {
+    width: 92px;
+    height: 92px;
+    border-radius: 14px;
+    flex: none;
+  }
+  .stat-badge-t {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  /* ---------- Partnere ---------- */
+  .partners {
+    padding-bottom: clamp(40px, 5vw, 60px);
+  }
+  .partners-head p {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 42s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .marquee-item {
+    padding: 26px 44px;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #aab4bf;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  .marquee-item:hover {
+    color: var(--ink);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- Seksjonshode ---------- */
+  .sec-head {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: clamp(48px, 6vw, 80px);
+  }
+  .sec-head h2 {
+    margin-top: 18px;
+    max-width: 18ch;
+  }
+
+  /* ---------- Tjenester ---------- */
+  .svc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+  .svc-list {
+    border-top: 1px solid var(--line);
+  }
+  .svc-list > li:not(.svc-more) {
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-row {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 16px;
+    align-items: start;
+    padding: 30px 0;
+  }
+  .svc-no {
+    padding-top: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s;
+  }
+  .svc-title {
+    display: block;
+    font-size: clamp(30px, 3.6vw, 50px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: #b7c0ca;
+    transition: color 0.4s, transform 0.6s var(--ease);
+  }
+  .svc-text {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease);
+  }
+  .svc-text > span {
+    overflow: hidden;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+  .svc-row.is-active .svc-text {
+    grid-template-rows: 1fr;
+  }
+  .svc-row.is-active .svc-text > span {
+    padding-top: 12px;
+  }
+  .svc-row.is-active .svc-title {
+    color: var(--ink);
+    transform: translateX(6px);
+  }
+  .svc-row.is-active .svc-no {
+    color: var(--blue);
+  }
+  .svc-arrow {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease);
+  }
+  .svc-row.is-active .svc-arrow {
+    background: var(--blue);
+    color: #fff;
+    transform: rotate(-45deg);
+  }
+  .svc-more {
+    padding-top: 28px;
+  }
+  .svc-media {
+    position: sticky;
+    top: 110px;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .svc-img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 0.7s var(--ease), transform 1.4s var(--ease);
+  }
+  .svc-img.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .svc-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .svc-mobile-img {
+    display: none;
+  }
+
+  /* ---------- Prosess ---------- */
+  .process {
+    background: var(--surface);
+  }
+  .steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .flow {
+    position: absolute;
+    top: 27px;
+    left: 28px;
+    width: calc(100% - (100% - 64px) / 5);
+    height: 8px;
+  }
+  .flow-base {
+    stroke: var(--line);
+    stroke-width: 2;
+  }
+  .flow-air {
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-dasharray: 6 14;
+    animation: air 1.4s linear infinite;
+    opacity: 0;
+    transition: opacity 1s 0.6s;
+  }
+  .steps:global(.in) .flow-air {
+    opacity: 1;
+  }
+  @keyframes air {
+    to {
+      stroke-dashoffset: -40;
+    }
+  }
+  .step {
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    transition-delay: var(--d);
+  }
+  .steps:global(.in) .step {
+    opacity: 1;
+    transform: none;
+  }
+  .step-dot {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: var(--shadow-tactile);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--blue);
+    margin-bottom: 26px;
+    transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease);
+  }
+  .step:hover .step-dot {
+    background: var(--blue);
+    color: #fff;
+    transform: scale(1.08);
+  }
+  .step h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .step p {
+    font-size: 16px;
+    color: var(--muted);
+    padding-right: 12px;
+  }
+
+  /* ---------- Prosjekter ---------- */
+  .work-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .work-head h2 {
+    margin-top: 18px;
+    max-width: 20ch;
+  }
+  .work-ctrl {
+    display: flex;
+    gap: 10px;
+  }
+  .rail-btn {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: var(--shadow-press);
+    color: var(--ink);
+    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
+  }
+  .rail-btn:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .rail-btn:active {
+    transform: scale(0.94);
+  }
+  .rail {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    padding-bottom: 8px;
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail:global(.is-drag) {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+  .proj {
+    flex: 0 0 clamp(280px, 34vw, 440px);
+    scroll-snap-align: start;
+    user-select: none;
+  }
+  .proj-media {
+    aspect-ratio: 4 / 5;
+  }
+  .proj:hover .proj-media :global(img) {
+    transform: scale(1.05);
+  }
+  .proj-meta {
+    padding-top: 20px;
+  }
+  .proj-cat {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .proj-meta h3 {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .proj-meta p {
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .proj-all {
+    display: block;
+  }
+  .proj-all-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 4 / 5;
+    padding: 32px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-press);
+    color: var(--ink);
+    transition: background-color 0.5s var(--ease), color 0.5s;
+  }
+  .proj-all-ic {
+    align-self: flex-end;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    transition: transform 0.6s var(--ease), background-color 0.4s;
+  }
+  .proj-all:hover .proj-all-inner {
+    background: var(--blue-deep);
+    color: #fff;
+  }
+  .proj-all:hover .proj-all-inner .h-3 {
+    color: #fff;
+  }
+  .proj-all:hover .proj-all-ic {
+    transform: rotate(-45deg) scale(1.06);
+    background: #fff;
+    color: var(--blue-deep);
+  }
+  .rail-progress {
+    height: 3px;
+    margin-top: 36px;
+    border-radius: 3px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .rail-progress span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform-origin: left;
+    transform: scaleX(0.15);
+    transition: transform 0.25s linear;
+  }
+
+  /* ---------- Om oss ---------- */
+  .about {
+    padding-top: 0;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: center;
+  }
+  .about-media {
+    aspect-ratio: 4 / 5;
+  }
+  .about-copy h2 {
+    margin: 18px 0 24px;
+  }
+  .facts {
+    margin-top: 36px;
+    display: grid;
+    gap: 14px;
+  }
+  .facts li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 18px 20px;
+    border-radius: var(--r-md);
+    background: var(--surface);
+    transition: background-color 0.4s, box-shadow 0.4s, transform 0.5s var(--ease);
+  }
+  .facts li:hover {
+    background: var(--white);
+    box-shadow: var(--shadow-tactile);
+    transform: translateX(6px);
+  }
+  .facts strong {
+    color: var(--ink);
+  }
+  .fact-ic {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+  }
+
+  /* ---------- Ledige stillinger ---------- */
+  .careers {
+    padding-bottom: clamp(80px, 10vw, 140px);
+  }
+  .careers-box {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: stretch;
+    padding: clamp(20px, 2.4vw, 28px);
+    padding-left: clamp(28px, 5vw, 72px);
+    border-radius: 36px;
+    background: var(--blue-50);
+  }
+  .careers-copy {
+    align-self: center;
+    padding-block: clamp(24px, 4vw, 48px);
+  }
+  .careers-copy h2 {
+    margin: 18px 0 20px;
+    max-width: 16ch;
+  }
+  .roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 32px 0 36px;
+  }
+  .roles .chip {
+    transition: transform 0.4s var(--ease), background-color 0.3s, color 0.3s, opacity 0.9s var(--ease);
+  }
+  .roles .chip:hover {
+    background: var(--blue);
+    color: #fff;
+    transform: translateY(-3px);
+  }
+  .careers-media {
+    min-height: 420px;
+    border-radius: 26px;
+  }
+  .careers-media :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ---------- Responsivt ---------- */
+  @media (max-width: 1080px) {
+    .hero-row {
+      grid-template-columns: 1fr;
+    }
+    .switches {
+      max-width: 420px;
+    }
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .flow {
+      display: none;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      column-gap: 22px;
+      padding-bottom: 32px;
+    }
+    .step::before {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 60px;
+      bottom: 4px;
+      width: 2px;
+      background: var(--line);
+    }
+    .step:last-child::before {
+      display: none;
+    }
+    .step-dot {
+      grid-row: span 2;
+      margin-bottom: 0;
+    }
+    .step h3 {
+      padding-top: 12px;
+    }
+  }
+  @media (max-width: 900px) {
+    .sec-head,
+    .svc-grid,
+    .about-grid,
+    .careers-box {
+      grid-template-columns: 1fr;
+    }
+    .svc-media {
+      display: none;
+    }
+    .svc-mobile-img {
+      display: block;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 28px;
+    }
+    .svc-title,
+    .svc-row.is-active .svc-title {
+      color: var(--ink);
+      transform: none;
+    }
+    .svc-text {
+      grid-template-rows: 1fr;
+    }
+    .svc-text > span {
+      padding-top: 12px;
+    }
+    .careers-box {
+      padding: 28px;
+    }
+    .careers-media {
+      min-height: 300px;
+    }
+    .hero-media {
+      aspect-ratio: 4 / 3;
+    }
+    .work-ctrl {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .stat {
+      padding: 20px 18px;
+    }
+    .stat-v {
+      font-size: 34px;
+    }
+    .stat-d {
+      display: none;
+    }
+    .stat-gauge .gauge {
+      width: 84px;
+    }
+    .stat-badge,
+    .stat-gauge {
+      grid-column: 1 / -1;
+    }
+    .caption span:last-child {
+      display: none;
+    }
+    .svc-row {
+      grid-template-columns: 40px 1fr auto;
+    }
+    .svc-arrow {
+      width: 44px;
+      height: 44px;
+    }
+  }
+</style>

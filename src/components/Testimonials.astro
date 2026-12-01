@@ -1,0 +1,139 @@
+---
+import { testimonials } from '../data/site';
+---
+
+<section class="section tst" aria-labelledby="tst-title">
+  <div class="container">
+    <div class="tst-head" data-reveal>
+      <span class="eyebrow">Referanser fra kunder</span>
+      <h2 id="tst-title" class="h-2">Dette sier våre kunder om oss.</h2>
+    </div>
+
+    <div class="tst-body" data-tabs data-reveal style="--d:120ms">
+      <div class="seg tst-tabs" role="tablist" aria-label="Velg kunde" data-seg data-seg-mode="select">
+        <span class="seg-ind" aria-hidden="true"></span>
+        {
+          testimonials.map((t, i) => (
+            <button
+              class:list={['seg-item', { 'is-active': i === 0 }]}
+              role="tab"
+              id={`tst-tab-${i}`}
+              aria-controls={`tst-panel-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-tab={i}
+            >
+              {t.company}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="tst-panels">
+        {
+          testimonials.map((t, i) => (
+            <figure
+              class:list={['tst-panel', { 'is-active': i === 0 }]}
+              role="tabpanel"
+              id={`tst-panel-${i}`}
+              aria-labelledby={`tst-tab-${i}`}
+              hidden={i !== 0}
+              data-panel={i}
+            >
+              <svg class="tst-q" width="44" height="34" viewBox="0 0 44 34" aria-hidden="true">
+                <path fill="currentColor" d="M0 34V20.4C0 8.9 6.1 2.1 18.2 0l1.6 5.3C13 7 9.6 10.6 9.2 16h9V34H0Zm24.2 0V20.4C24.2 8.9 30.3 2.1 42.4 0L44 5.3c-6.8 1.7-10.2 5.3-10.6 10.7h9V34H24.2Z"/>
+              </svg>
+              <blockquote>{t.quote}</blockquote>
+              <figcaption>
+                <span class="tst-avatar" aria-hidden="true">{t.name.split(' ').map((p) => p[0]).slice(0, 2).join('')}</span>
+                <span>
+                  <strong>{t.name}</strong>
+                  <span>{[t.role, t.company].filter(Boolean).join(', ')}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tst {
+    background: var(--surface);
+  }
+  .tst-head {
+    display: grid;
+    gap: 18px;
+    max-width: 760px;
+    margin-bottom: 48px;
+  }
+  .tst-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 28px;
+    background: var(--surface-2);
+  }
+  .tst-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tst-panels {
+    display: grid;
+  }
+  .tst-panel {
+    grid-area: 1 / 1;
+    margin: 0;
+    padding: clamp(32px, 5vw, 64px);
+    border-radius: var(--r-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-tactile);
+    animation: tstIn 0.7s var(--ease);
+  }
+  @keyframes tstIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .tst-q {
+    color: var(--blue);
+    margin-bottom: 28px;
+  }
+  blockquote {
+    margin: 0;
+    font-size: clamp(21px, 2.3vw, 30px);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    font-weight: 550;
+    max-width: 52ch;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+  }
+  figcaption strong {
+    display: block;
+    color: var(--ink);
+  }
+  figcaption span span {
+    color: var(--muted);
+  }
+  .tst-avatar {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--blue-50);
+    color: var(--blue-deep);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+</style>

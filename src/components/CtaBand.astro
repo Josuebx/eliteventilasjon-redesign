@@ -1,0 +1,123 @@
+---
+import { contact } from '../data/site';
+import Arrow from './Arrow.astro';
+const { title = 'Har du et prosjekt på gang?' } = Astro.props;
+---
+
+<section class="cta" id="kontakt">
+  <div class="container">
+    <div class="cta-box" data-reveal>
+      <div class="cta-head">
+        <span class="eyebrow cta-eyebrow">Kontakt oss</span>
+        <h2 class="h-1">{title}</h2>
+        <p>Fortell oss om prosjektet – stort eller lite. Vi svarer raskt og gir deg et tydelig tilbud, på fastpris eller timer.</p>
+      </div>
+      <div class="cta-links">
+        <a href={contact.phoneHref} class="cta-row">
+          <span class="cta-k">Ring</span>
+          <span class="cta-v">{contact.phone}</span>
+          <span class="cta-ic"><Arrow size={20} /></span>
+        </a>
+        <a href={`mailto:${contact.email}`} class="cta-row">
+          <span class="cta-k">E-post</span>
+          <span class="cta-v">{contact.email}</span>
+          <span class="cta-ic"><Arrow size={20} /></span>
+        </a>
+        <div class="cta-row is-static">
+          <span class="cta-k">Adresse</span>
+          <span class="cta-v">{contact.street}, {contact.city}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: clamp(40px, 6vw, 80px) clamp(80px, 10vw, 130px);
+  }
+  .cta-box {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    padding: clamp(36px, 6vw, 84px);
+    border-radius: 36px;
+    background: var(--blue-deep);
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .cta-eyebrow {
+    color: #9fd0ef;
+  }
+  .cta-eyebrow::before {
+    background: #9fd0ef;
+    box-shadow: 0 0 0 4px rgba(159, 208, 239, 0.2);
+  }
+  .cta-head h2 {
+    font-size: clamp(36px, 4.4vw, 62px);
+    color: #fff;
+    margin: 20px 0 22px;
+  }
+  .cta-head p {
+    font-size: 19px;
+    max-width: 44ch;
+  }
+  .cta-links {
+    align-self: end;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .cta-row {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+  .cta-k {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .cta-v {
+    font-size: clamp(19px, 2vw, 26px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    word-break: break-word;
+    transition: transform 0.5s var(--ease);
+  }
+  .cta-ic {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease), border-color 0.4s;
+  }
+  a.cta-row:hover .cta-v {
+    transform: translateX(8px);
+  }
+  a.cta-row:hover .cta-ic {
+    background: #fff;
+    color: var(--blue-deep);
+    border-color: #fff;
+    transform: rotate(-45deg);
+  }
+  @media (max-width: 900px) {
+    .cta-box {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cta-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .cta-v {
+      overflow-wrap: anywhere;
+    }
+    .cta-k {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

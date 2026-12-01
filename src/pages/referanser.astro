@@ -1,0 +1,442 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { projects, partners } from '../data/site';
+
+const cats = ['Alle', 'Skole', 'Samferdsel', 'Næring', 'Infrastruktur'] as const;
+const count = (c: string) => (c === 'Alle' ? projects.length : projects.filter((p) => p.category === c).length);
+const catLabel: Record<string, string> = {
+  Skole: 'Skole og campus',
+  Samferdsel: 'Samferdsel',
+  Næring: 'Næring og hotell',
+  Infrastruktur: 'Infrastruktur',
+};
+---
+
+<Base
+  title="Referanser – Våre prosjekter | Elite Ventilasjon AS"
+  description="Et utvalg av prosjekter Elite Ventilasjon AS har levert ventilasjonsmontasje til – skoler, terminaler, kontorbygg, hotell og infrastruktur."
+>
+  <section class="p-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Brødsmuler" data-reveal>
+        <a href="/">Hjem</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Referanser</span>
+      </nav>
+      <div class="p-hero-grid">
+        <h1 class="h-display">
+          <span class="split-line"><span>Våre</span></span>
+          <span class="split-line"><span style="--d:90ms">prosjekter</span></span>
+        </h1>
+        <div data-reveal style="--d:200ms">
+          <p class="lead">
+            Ingen prosjekter er for store eller for små. Her er et utvalg av oppdragene vi har levert – for noen av landets
+            største tekniske entreprenører.
+          </p>
+          <ul class="mini-stats">
+            <li><strong>{projects.length}</strong> utvalgte prosjekter</li>
+            <li><strong>{new Set(projects.map((p) => p.client).filter(Boolean)).size}</strong> oppdragsgivere</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work">
+    <div class="container">
+      <div class="filter-bar" data-reveal>
+        <div class="seg filter-seg" role="tablist" aria-label="Filtrer prosjekter" data-seg data-seg-mode="select">
+          <span class="seg-ind" aria-hidden="true"></span>
+          {
+            cats.map((c, i) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['seg-item', { 'is-active': i === 0 }]}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                data-filter={c}
+              >
+                {c === 'Alle' ? 'Alle' : catLabel[c]}
+                <span class="f-count">{count(c)}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <ul class="grid" data-grid>
+        {
+          projects.map((p, i) => (
+            <li class:list={['tile', `t-${i}`, { 'no-img': !p.image }]} data-cat={p.category} data-reveal style={`--d:${(i % 3) * 90}ms`}>
+              {p.image ? (
+                <div class="media tile-media">
+                  <Image src={p.image} alt={p.title} widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+                </div>
+              ) : (
+                <div class="tile-media tile-blank" aria-hidden="true">
+                  <svg viewBox="0 0 200 120" class="duct">
+                    <path d="M10 90 H80 a20 20 0 0 0 20 -20 V40 a20 20 0 0 1 20 -20 H190" />
+                    <path d="M10 104 H80 a34 34 0 0 0 34 -34 V40 a6 6 0 0 1 6 -6 H190" class="duct-2" />
+                  </svg>
+                  <span>Renseanlegg</span>
+                </div>
+              )}
+              <div class="tile-meta">
+                <div>
+                  <span class="tile-cat">{catLabel[p.category]}</span>
+                  <h2>{p.title}</h2>
+                  <p>{[p.place, p.client && `for ${p.client}`].filter(Boolean).join(' · ')}</p>
+                </div>
+                <span class="tile-no">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              {p.credit && <span class="tile-credit">{p.credit}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="clients">
+    <div class="container clients-grid">
+      <div data-reveal>
+        <span class="eyebrow">Oppdragsgivere</span>
+        <h2 class="h-2">Vi har levert for</h2>
+      </div>
+      <ul class="client-list">
+        {partners.map((p, i) => <li data-reveal style={`--d:${i * 50}ms`}>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Testimonials />
+  <CtaBand title="Har du et prosjekt vi kan bidra på?" />
+</Base>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLElement>('[data-filter]')];
+  const tiles = [...document.querySelectorAll<HTMLElement>('[data-cat]')];
+  const seg = document.querySelector<HTMLElement>('.filter-seg');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      btns.forEach((x) => {
+        const on = x === b;
+        x.classList.toggle('is-active', on);
+        x.setAttribute('aria-selected', String(on));
+      });
+      seg?.dispatchEvent(new Event('seg:update'));
+      const grid = document.querySelector<HTMLElement>('[data-grid]');
+      grid?.classList.toggle('is-filtered', f !== 'Alle');
+      tiles.forEach((t) => {
+        const show = f === 'Alle' || t.dataset.cat === f;
+        if (show) {
+          t.hidden = false;
+          t.classList.remove('in');
+          requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('in')));
+        } else {
+          t.hidden = true;
+        }
+      });
+    }),
+  );
+</script>
+
+<style>
+  .p-hero {
+    padding-top: calc(var(--header-h) + clamp(40px, 6vw, 80px));
+    padding-bottom: clamp(40px, 5vw, 64px);
+  }
+  .crumbs {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .crumbs a {
+    color: var(--ink);
+    transition: color 0.3s;
+  }
+  .crumbs a:hover {
+    color: var(--blue);
+  }
+  .p-hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+    gap: 40px;
+  }
+  .mini-stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .mini-stats li {
+    padding: 12px 18px;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--muted);
+  }
+  .mini-stats strong {
+    color: var(--ink);
+    font-weight: 800;
+    margin-right: 4px;
+  }
+
+  .filter-bar {
+    position: sticky;
+    top: 82px;
+    z-index: 20;
+    padding: 8px 0 28px;
+    pointer-events: none;
+  }
+  .filter-seg {
+    pointer-events: auto;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgba(243, 245, 247, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-press), 0 8px 24px -14px rgba(16, 24, 40, 0.25);
+  }
+  .filter-seg::-webkit-scrollbar {
+    display: none;
+  }
+  .f-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    margin-left: 8px;
+    padding: 0 6px;
+    border-radius: 99px;
+    background: rgba(11, 15, 20, 0.06);
+    font-size: 12px;
+    font-weight: 800;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .seg-item.is-active .f-count {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 48px 24px;
+  }
+  .tile {
+    grid-column: span 2;
+  }
+  /* Rytme: stor + liten, så tre like */
+  .grid:not(.is-filtered) .t-0 {
+    grid-column: span 4;
+  }
+  .grid:not(.is-filtered) .t-1 {
+    grid-column: span 2;
+  }
+  .grid:not(.is-filtered) .t-5 {
+    grid-column: span 2;
+  }
+  .grid:not(.is-filtered) .t-6 {
+    grid-column: span 4;
+  }
+  .grid:not(.is-filtered) .t-7,
+  .grid:not(.is-filtered) .t-8 {
+    grid-column: span 3;
+  }
+  .grid:not(.is-filtered) .t-7 .tile-media,
+  .grid:not(.is-filtered) .t-8 .tile-media {
+    aspect-ratio: 16 / 10;
+  }
+  .tile-media {
+    aspect-ratio: 4 / 3;
+  }
+  .grid:not(.is-filtered) .t-0 .tile-media,
+  .grid:not(.is-filtered) .t-6 .tile-media {
+    aspect-ratio: auto;
+    height: calc(100% - 0px);
+  }
+  .grid:not(.is-filtered) .t-0,
+  .grid:not(.is-filtered) .t-6 {
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .grid:not(.is-filtered) .t-0 .tile-media,
+  .grid:not(.is-filtered) .t-6 .tile-media {
+    min-height: 0;
+    position: relative;
+  }
+  .grid:not(.is-filtered) .t-0 .tile-media :global(img),
+  .grid:not(.is-filtered) .t-6 .tile-media :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+  .tile:hover .tile-media :global(img) {
+    transform: scale(1.05);
+  }
+  .tile-blank {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-press);
+    overflow: hidden;
+  }
+  .tile-blank span {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .duct {
+    width: 70%;
+  }
+  .duct path {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 6 12;
+    animation: duct 1.6s linear infinite;
+  }
+  .duct .duct-2 {
+    stroke: #b9c2cc;
+    stroke-dasharray: none;
+    animation: none;
+  }
+  @keyframes duct {
+    to {
+      stroke-dashoffset: -36;
+    }
+  }
+  .tile-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 20px;
+  }
+  .tile-cat {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .tile-meta h2 {
+    font-size: clamp(22px, 1.9vw, 27px);
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+    transition: color 0.3s;
+  }
+  .tile:hover .tile-meta h2 {
+    color: var(--blue-deep);
+  }
+  .tile-meta p {
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .tile-no {
+    font-size: 14px;
+    font-weight: 800;
+    color: #b7c0ca;
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+  .tile-credit {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #98a3af;
+  }
+
+  .clients {
+    padding-block: clamp(90px, 11vw, 150px);
+  }
+  .clients-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .clients-grid h2 {
+    margin-top: 18px;
+  }
+  .client-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .client-list li {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    transition: color 0.3s, padding-left 0.5s var(--ease);
+  }
+  .client-list li:nth-child(odd) {
+    padding-right: 24px;
+  }
+  .client-list li:hover {
+    color: var(--blue);
+    padding-left: 8px;
+  }
+
+  @media (max-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tile,
+    .grid:not(.is-filtered) .tile {
+      grid-column: span 1;
+    }
+    .grid:not(.is-filtered) .t-0,
+    .grid:not(.is-filtered) .t-6 {
+      grid-column: 1 / -1;
+      display: block;
+    }
+    .grid:not(.is-filtered) .t-0 .tile-media,
+    .grid:not(.is-filtered) .t-6 .tile-media {
+      aspect-ratio: 16 / 9;
+      height: auto;
+    }
+  }
+  @media (max-width: 900px) {
+    .p-hero-grid,
+    .clients-grid {
+      grid-template-columns: 1fr;
+    }
+    .filter-bar {
+      top: 72px;
+    }
+  }
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .client-list {
+      grid-template-columns: 1fr;
+    }
+    .grid:not(.is-filtered) .t-0 .tile-media,
+    .grid:not(.is-filtered) .t-6 .tile-media {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
