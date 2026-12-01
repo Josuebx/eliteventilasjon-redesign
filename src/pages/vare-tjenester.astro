@@ -220,14 +220,11 @@ const anchors = [...services.map((s) => ({ id: s.id, label: s.title })), { id: '
 
   .subnav {
     position: sticky;
-    top: 80px;
+    top: 86px;
     z-index: 20;
     padding: 10px 0;
     pointer-events: none;
     transition: top 0.5s var(--ease);
-  }
-  :global(.site-header.is-hidden) ~ main .subnav {
-    top: 12px;
   }
   .subnav-seg {
     pointer-events: auto;
@@ -470,7 +467,7 @@ const anchors = [...services.map((s) => ({ id: s.id, label: s.title })), { id: '
       aspect-ratio: 4 / 3;
     }
     .subnav {
-      top: 72px;
+      top: 84px;
     }
   }
   @media (max-width: 560px) {

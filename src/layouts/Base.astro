@@ -38,17 +38,10 @@ const {
     <script>
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ---------- Header: kompakt ved scroll, skjules ved nedover-scroll ---------- */
+      /* ---------- Header: alltid synlig, blir én flytende bar ved scroll ---------- */
       const header = document.querySelector<HTMLElement>('[data-header]');
-      let lastY = window.scrollY;
       const onScroll = () => {
-        const y = window.scrollY;
-        header?.classList.toggle('is-scrolled', y > 12);
-        if (!document.documentElement.classList.contains('menu-open')) {
-          header?.classList.toggle('is-hidden', y > 420 && y > lastY + 4);
-          if (y < lastY - 4) header?.classList.remove('is-hidden');
-        }
-        lastY = y;
+        header?.classList.toggle('is-scrolled', window.scrollY > 24);
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
@@ -62,7 +55,6 @@ const {
         burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
         mm?.setAttribute('aria-hidden', String(!open));
         document.body.style.overflow = open ? 'hidden' : '';
-        header?.classList.remove('is-hidden');
       });
 
       /* ---------- Segmented controls: glidende indikator ---------- */
